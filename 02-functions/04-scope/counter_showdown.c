@@ -1,25 +1,12 @@
 #include <stdio.h>
-
-int counter = 0; // we can use this variable anywhere we want despite the scope
-
-
-int counter_increment() {
-    counter++;
-}
-
-void local() {
-    int counter = 1; // this function is only useable for void function,local scope
-    counter++;
-}
-
-
-void stc() {
-    
-}
-
-
-
-int main() {
-    int counter = 0; // block scope, this variable is useable only for main function
-
+int counter = 0;
+int globalCount(void) { return ++counter; }
+int localCount(void) { int counter = 0; return ++counter; }
+int staticCount(void) { static int counter = 0; return ++counter; }
+int main(void) {
+    for (int i = 0; i < 3; ++i) {
+        int global = globalCount(), local = localCount(), persistent = staticCount();
+        printf("Global: %d, local: %d, static: %d\n", global, local, persistent);
+    }
+    return 0;
 }
